@@ -2,7 +2,8 @@
 import type { ReactNode } from "react";
 import { Logo, LogoMark } from "./components/Logo";
 import { BoutonDemoBorne } from "./components/DemoBorne";
-import { BorneCommande, CaisseDouble, EcranCuisine, MiniCaisse, TelephoneApp, Tpe, VisuelStock } from "./components/Maquettes";
+import { HeroCaisse } from "./components/HeroCaisse";
+import { BorneCommande, EcranCuisine, MiniCaisse, TelephoneApp, Tpe, VisuelStock } from "./components/Maquettes";
 
 const CONTACT = "contact@caisseplus.fr";
 
@@ -214,30 +215,15 @@ export default function Home() {
       <section className="cp-section-nuit cp-hero">
         <Vagues />
         <div className="cp-conteneur">
-          <div className="cp-hero-grille">
-            <div>
-              <span className="cp-pastille">Logiciel de caisse SaaS</span>
-              <h1>
-                La caisse connectée pour <span className="cp-turquoise">boutiques</span> et <span className="cp-turquoise">restaurants</span>
-              </h1>
-              <p className="cp-hero-texte">
-                Vendez, encaissez, gérez vos stocks, vos locations et vos commandes, depuis un seul outil simple, puissant et 100 % en ligne.
-              </p>
+          <HeroCaisse
+            boutons={
               <div className="cp-hero-boutons">
                 <a href="#tarifs" className="cp-btn cp-btn-primaire">Commencer à 29€/mois <Icone taille={18}>{I.fleche}</Icone></a>
                 <a href="#demo" className="cp-btn cp-btn-contour-nuit">Demander une démo</a>
               </div>
-            </div>
-            <CaisseDouble />
-          </div>
-          <div className="cp-atouts">
-            {ATOUTS.map(a => (
-              <div key={a.texte} className="cp-atout">
-                <Icone taille={30}>{a.icone}</Icone>
-                {a.texte}
-              </div>
-            ))}
-          </div>
+            }
+            atouts={ATOUTS.map(a => ({ texte: a.texte, icone: <Icone taille={30}>{a.icone}</Icone> }))}
+          />
         </div>
       </section>
 

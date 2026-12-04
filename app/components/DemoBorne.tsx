@@ -200,61 +200,57 @@ function EcranPK({ appareil }: { appareil: Appareil }) {
   );
 }
 
-/* ───────── Bouton + fenêtre de démo ───────── */
-export function BoutonDemoBorne() {
-  const [ouvert, setOuvert] = useState(false);
-  const [appareil, setAppareil] = useState<Appareil>("borne");
-  const [session, setSession] = useState(0);
+/* ───────── Fenêtre de démo (contrôlée par le parent) ───────── */
+export function FenetreDemoBorne({ onFermer }: { onFermer: () => void }) {
+  const [appareil, setAppareil] = useState<Appareil>(() => (window.matchMedia("(max-width: 700px)").matches ? "telephone" : "borne"));
   const fermerRef = useRef<HTMLButtonElement>(null);
 
-  const ouvrir = () => {
-    setAppareil(window.matchMedia("(max-width: 700px)").matches ? "telephone" : "borne");
-    setSession(s => s + 1);
-    setOuvert(true);
-  };
-  const fermer = useCallback(() => setOuvert(false), []);
-
   useEffect(() => {
-    if (!ouvert) return;
     const avant = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     fermerRef.current?.focus();
-    const touche = (e: KeyboardEvent) => { if (e.key === "Escape") fermer(); };
+    const touche = (e: KeyboardEvent) => { if (e.key === "Escape") onFermer(); };
     window.addEventListener("keydown", touche);
     return () => { document.body.style.overflow = avant; window.removeEventListener("keydown", touche); };
-  }, [ouvert, fermer]);
+  }, [onFermer]);
 
+  return createPortal(
+    <div className="db-voile" onClick={onFermer}>
+      <div className="db-boite" role="dialog" aria-modal="true" aria-label="Démo de la borne Le Palais du Kebab" onClick={e => e.stopPropagation()}>
+        <div className="db-haut">
+          <div className="db-onglets" role="tablist" aria-label="Appareil">
+            {(["borne", "telephone"] as Appareil[]).map(a => (
+              <button key={a} type="button" role="tab" aria-selected={appareil === a} className={appareil === a ? "actif" : ""} onClick={() => setAppareil(a)}>
+                {a === "borne" ? "Borne" : "Téléphone"}
+              </button>
+            ))}
+          </div>
+          <button ref={fermerRef} type="button" className="db-fermer" onClick={onFermer} aria-label="Fermer la démo">×</button>
+        </div>
+
+        <div key={appareil} className={`db-appareil db-${appareil}`}>
+          <div className="db-ecran"><EcranPK appareil={appareil} /></div>
+          {appareil === "borne" && <div className="db-borne-pied"><span className="db-borne-lecteur" /><span className="db-borne-fente" /></div>}
+        </div>
+
+        <p className="db-note">Démo interactive · aucune commande réelle n&apos;est passée</p>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/* ───────── Bouton de la carte « Borne » ───────── */
+export function BoutonDemoBorne() {
+  const [ouvert, setOuvert] = useState(false);
+  const fermer = useCallback(() => setOuvert(false), []);
   return (
     <>
-      <button type="button" className="cp-demo-borne-btn" onClick={ouvrir}>
+      <button type="button" className="cp-demo-borne-btn" onClick={() => setOuvert(true)}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
         Cliquez et testez la borne
       </button>
-
-      {ouvert && createPortal(
-        <div className="db-voile" onClick={fermer}>
-          <div className="db-boite" role="dialog" aria-modal="true" aria-label="Démo de la borne Le Palais du Kebab" onClick={e => e.stopPropagation()}>
-            <div className="db-haut">
-              <div className="db-onglets" role="tablist" aria-label="Appareil">
-                {(["borne", "telephone"] as Appareil[]).map(a => (
-                  <button key={a} type="button" role="tab" aria-selected={appareil === a} className={appareil === a ? "actif" : ""} onClick={() => setAppareil(a)}>
-                    {a === "borne" ? "Borne" : "Téléphone"}
-                  </button>
-                ))}
-              </div>
-              <button ref={fermerRef} type="button" className="db-fermer" onClick={fermer} aria-label="Fermer la démo">×</button>
-            </div>
-
-            <div key={appareil} className={`db-appareil db-${appareil}`}>
-              <div className="db-ecran"><EcranPK key={session} appareil={appareil} /></div>
-              {appareil === "borne" && <div className="db-borne-pied"><span className="db-borne-lecteur" /><span className="db-borne-fente" /></div>}
-            </div>
-
-            <p className="db-note">Démo interactive · aucune commande réelle n&apos;est passée</p>
-          </div>
-        </div>,
-        document.body,
-      )}
+      {ouvert && <FenetreDemoBorne onFermer={fermer} />}
     </>
   );
 }
