@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { Logo, LogoMark } from "./components/Logo";
+import { BoutonDemoBorne } from "./components/DemoBorne";
+import { BorneCommande, CaisseDouble, EcranCuisine, MiniCaisse, TelephoneApp, Tpe, VisuelStock } from "./components/Maquettes";
 
 const CONTACT = "contact@caisseplus.fr";
 
@@ -35,6 +37,8 @@ const I = {
   archive: <><rect x="2" y="3" width="20" height="5" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4" /></>,
   etapes: <><circle cx="5" cy="12" r="2.5" /><circle cx="19" cy="12" r="2.5" /><path d="M7.5 12h9" /></>,
   ticket: <><path d="M4 2h16v20l-3-2-3 2-2-2-2 2-3-2-3 2Z" /><path d="M8 7h8M8 11h8M8 15h5" /></>,
+  doigt: <><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11" /><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2" /><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.5 17a1.6 1.6 0 0 1 2.4-2.1L9 17.5" /></>,
+  toque: <><path d="M6 14a4 4 0 0 1-.9-7.9A5 5 0 0 1 12 3a5 5 0 0 1 6.9 3.1A4 4 0 0 1 18 14" /><path d="M6 14v6h12v-6" /><path d="M6 17h12" /></>,
 };
 
 /* Vagues lumineuses (fond des sections sombres et de l'appel final). */
@@ -137,16 +141,19 @@ const ATOUTS = [
   { icone: I.couches, texte: "Stock & produits" },
   { icone: I.calendrier, texte: "Locations" },
   { icone: I.carte, texte: "Paiement sécurisé" },
-  { icone: I.nuage, texte: "100 % SaaS sans installation" },
 ];
 
-const FONCTIONNALITES = [
-  { icone: I.ecran, titre: "Caisse tactile", texte: "Encaissez en quelques secondes. Tickets, remises, modes de paiement multiples. Clôture de caisse automatisée." },
-  { icone: I.couches, titre: "Gestion des stocks", texte: "Suivez vos ingrédients et produits en temps réel, avec alertes de réassort automatiques." },
-  { icone: I.boutique, titre: "Boutique en ligne", texte: "Votre site e-commerce sur votre domaine. Réservation, commandes et paiement intégrés." },
-  { icone: I.couverts, titre: "Borne de commande", texte: "Commandes autonomes, personnalisation des plats et paiement en ligne." },
-  { icone: I.camion, titre: "Livraison & à emporter", texte: "Gérez le click & collect et la livraison avec calcul automatique des frais." },
-  { icone: I.bouclier, titre: "Paiements sécurisés", texte: "Carte bancaire, wallet, QR code. Chaque paiement arrive directement sur votre compte." },
+const ECOSYSTEME: { icone: ReactNode; titre: string; texte: string; liste?: string[]; action?: ReactNode; visuel: ReactNode }[] = [
+  { icone: I.ecran, titre: "Caisse tactile", texte: "Encaissez en quelques secondes : tickets, remises, paiements multiples et clôture automatique.", visuel: <MiniCaisse /> },
+  { icone: I.couches, titre: "Gestion des stocks", texte: "Suivez vos ingrédients et produits en temps réel, avec alertes de réassort automatiques.", visuel: <VisuelStock /> },
+  {
+    icone: I.boutique,
+    titre: "Site et application e‑commerce",
+    texte: "Votre boutique sur votre domaine et votre application à distribuer à votre public : compte client, commandes et paiement intégrés.",
+    visuel: <TelephoneApp />,
+  },
+  { icone: I.doigt, titre: "Borne de commande, même sur mobile", texte: "Vos clients commandent sur la borne ou depuis leur téléphone, et paient sur place ou en ligne.", action: <BoutonDemoBorne />, visuel: <BorneCommande /> },
+  { icone: I.toque, titre: "Communiquez avec votre cuisine", texte: "Les commandes arrivent sur un écran cuisine dédié : priorités, temps de préparation et suivi en temps réel.", visuel: <EcranCuisine /> },
 ];
 
 const SOLUTIONS = [
@@ -221,7 +228,7 @@ export default function Home() {
                 <a href="#demo" className="cp-btn cp-btn-contour-nuit">Demander une démo</a>
               </div>
             </div>
-            <Tablette incline pied />
+            <CaisseDouble />
           </div>
           <div className="cp-atouts">
             {ATOUTS.map(a => (
@@ -235,21 +242,42 @@ export default function Home() {
       </section>
 
       {/* FONCTIONNALITÉS */}
-      <section id="fonctionnalites" className="cp-section">
+      <section id="fonctionnalites" className="cp-section cp-ecosysteme">
         <div className="cp-conteneur">
           <div className="cp-entete">
-            <span className="cp-pastille">Fonctionnalités</span>
-            <h2 className="cp-titre">Tout ce dont vous avez besoin, rien de superflu</h2>
-            <p className="cp-sous-titre">Un seul abonnement couvre la vente, la location, la restauration et votre présence en ligne.</p>
+            <span className="cp-pastille cp-pastille-contour">Fonctionnalités</span>
+            <h2 className="cp-titre">Tout ce dont vous avez besoin, dans un <span className="cp-turquoise-texte">écosystème complet</span></h2>
+            <p className="cp-sous-titre">Un seul abonnement pour votre caisse, votre boutique en ligne, votre application, vos commandes et vos paiements.</p>
+            <span className="cp-filet" aria-hidden="true" />
           </div>
-          <div className="cp-grille-3">
-            {FONCTIONNALITES.map(f => (
-              <div key={f.titre} className="cp-carte">
-                <div className="cp-icone"><Icone>{f.icone}</Icone></div>
-                <h3>{f.titre}</h3>
-                <p>{f.texte}</p>
+          <div className="cp-eco-grille">
+            {ECOSYSTEME.map(f => (
+              <div key={f.titre} className="cp-eco-carte">
+                <div className="cp-eco-texte">
+                  <div className="cp-icone"><Icone>{f.icone}</Icone></div>
+                  <h3>{f.titre}</h3>
+                  <p>{f.texte}</p>
+                  {f.liste && (
+                    <ul className="cp-eco-liste">
+                      {f.liste.map(l => <li key={l}><Icone taille={14}>{I.coche}</Icone>{l}</li>)}
+                    </ul>
+                  )}
+                  {f.action}
+                </div>
+                <div className="cp-eco-visuel">{f.visuel}</div>
               </div>
             ))}
+
+            {/* CaissePlus Pay — terminal de paiement en partenariat avec Laymoon */}
+            <div className="cp-eco-carte cp-eco-pay">
+              <div className="cp-eco-texte">
+                <Logo on="light" size={34} sousTitre="PAY" />
+                <span className="cp-partenaire">En partenariat avec <strong>Laymoon</strong></span>
+                <p>Encaissez partout : carte bancaire, sans contact, Apple Pay / Google Pay et QR code.</p>
+                <div className="cp-eco-taux">À partir de <strong>0,99 %</strong><span>par transaction</span></div>
+              </div>
+              <div className="cp-eco-visuel"><Tpe /></div>
+            </div>
           </div>
         </div>
       </section>
