@@ -475,7 +475,7 @@ export default function Home() {
       <footer className="cp-footer">
         <div className="cp-conteneur cp-footer-inner">
           <Logo on="dark" size={26} />
-          <p>© {new Date().getFullYear()} CaissePlus · Logiciel de caisse SaaS · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+          <p>© {new Date().getFullYear()} CaissePlus · Logiciel de caisse SaaS · <a href="/conditions">Conditions</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/suppression-donnees">Suppression des données</a> · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
         </div>
       </footer>
     </main>

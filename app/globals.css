@@ -1140,3 +1140,12 @@ button.cp-atout:hover .cp-atout-essai, button.cp-atout:focus-visible .cp-atout-e
   .dc-volet { width: 88%; }
   .dc-cuisine-haut { flex-wrap: wrap; }
 }
+
+/* Pages légales (confidentialité, suppression des données) */
+.cp-legal { background: #fff; color: var(--texte); padding: 3rem 0 4.5rem; line-height: 1.7; font-size: 0.98rem; }
+.cp-legal h2 { font-size: 1.25rem; font-weight: 700; margin: 2.4rem 0 0.7rem; color: var(--texte); }
+.cp-legal p, .cp-legal li { color: var(--texte-2); }
+.cp-legal strong { color: var(--texte); font-weight: 600; }
+.cp-legal ul, .cp-legal ol { padding-left: 1.3rem; }
+.cp-legal li { margin: 0.35rem 0; }
+.cp-legal a { color: var(--turquoise-fonce); text-decoration: underline; text-underline-offset: 2px; }
